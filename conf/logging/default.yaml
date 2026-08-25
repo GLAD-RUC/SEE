@@ -1,0 +1,18 @@
+# log frequency
+val_check_interval: 5
+
+wandb:
+  name: ${expname}
+  project: diffcsp
+  entity: null
+  log_model: False
+  mode: 'online'
+  group: ${expname}
+
+wandb_watch:
+  log: 'all'
+  log_freq: 500
+
+lr_monitor:
+  logging_interval: "step"
+  log_momentum: False

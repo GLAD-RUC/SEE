@@ -1,0 +1,95 @@
+dataset_name: AINC_quench
+dim_coords: 3
+root_path: ${oc.env:PROJECT_ROOT}/data/AINC_quench
+prop: dummy_prop
+num_targets: 1
+# prop: rdf
+# num_targets: ?
+niggli: true
+primitive: False
+graph_method: crystalnn
+lattice_scale_method: scale_length
+preprocess_workers: 30
+readout: mean
+max_atoms: 500
+otf_graph: false
+eval_model_name: AINC_quench
+tolerance: 0.1
+
+use_space_group: false
+use_pos_index: false
+use_rdf: false
+train_max_epochs: 1000
+early_stopping_patience: 100000
+teacher_forcing_max_epoch: 500
+supercell_curriculum:
+  enabled: false
+  start_epoch: 300
+  add_every_epochs: 100
+  factors: [2, 4, 8, 16]
+  keep_base: true
+  sampling: equal_active
+  recompute_rdf: ${data.use_rdf}
+
+datamodule:
+  _target_: src.pl_data.datamodule.CrystDataModule
+  supercell_curriculum: ${data.supercell_curriculum}
+
+  datasets:
+    train:
+      _target_: src.pl_data.dataset.CrystDataset
+      name: Formation energy train
+      path: ${data.root_path}/train.csv
+      save_path: ${data.root_path}/train_ori.pt
+      prop: ${data.prop}
+      niggli: ${data.niggli}
+      primitive: ${data.primitive}
+      graph_method: ${data.graph_method}
+      tolerance: ${data.tolerance}
+      use_space_group: ${data.use_space_group}
+      use_pos_index: ${data.use_pos_index}
+      use_rdf: ${data.use_rdf}
+      lattice_scale_method: ${data.lattice_scale_method}
+      preprocess_workers: ${data.preprocess_workers}
+
+    val:
+      - _target_: src.pl_data.dataset.CrystDataset
+        name: Formation energy val
+        path: ${data.root_path}/val.csv
+        save_path: ${data.root_path}/val_ori.pt
+        prop: ${data.prop}
+        niggli: ${data.niggli}
+        primitive: ${data.primitive}
+        graph_method: ${data.graph_method}
+        tolerance: ${data.tolerance}
+        use_space_group: ${data.use_space_group}
+        use_pos_index: ${data.use_pos_index}
+        use_rdf: ${data.use_rdf}
+        lattice_scale_method: ${data.lattice_scale_method}
+        preprocess_workers: ${data.preprocess_workers}
+
+    test:
+      - _target_: src.pl_data.dataset.CrystDataset
+        name: Formation energy test
+        path: ${data.root_path}/test.csv
+        save_path: ${data.root_path}/test_ori.pt
+        prop: ${data.prop}
+        niggli: ${data.niggli}
+        primitive: ${data.primitive}
+        graph_method: ${data.graph_method}
+        tolerance: ${data.tolerance}
+        use_space_group: ${data.use_space_group}
+        use_pos_index: ${data.use_pos_index}
+        use_rdf: ${data.use_rdf}
+        lattice_scale_method: ${data.lattice_scale_method}
+        preprocess_workers: ${data.preprocess_workers}
+
+  num_workers:
+    train: 40
+    val: 40
+    test: 40
+
+  batch_size:
+    train: 32
+    val: 32
+    test: 32

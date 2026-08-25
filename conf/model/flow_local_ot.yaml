@@ -1,0 +1,21 @@
+_target_: src.pl_modules.flow_local_ot.CSPFlow
+time_dim: 256
+cost_coord: 20.
+cost_lattice_init: 1.
+cost_rdf: 0.
+use_rdf_loss: false
+max_neighbors: 20
+radius: 8.
+timesteps: 1000
+graph_rebuild_interval: 10
+
+# Local OT matching during training. rc is measured in Angstrom because the
+# matching cost is Cartesian squared distance.
+match_backend: local_hungarian
+match_space: cartesian
+local_ot_rc: 6.0
+local_ot_topk: 8
+local_ot_large_penalty: 10000.0
+
+defaults:
+  - decoder: see_net

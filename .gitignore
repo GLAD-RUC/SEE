@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local outputs and experiment artifacts
+outputs/
+wandb/
+lightning_logs/
+training_logs/
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+*.log
+
+# Dataset CSV files are excluded from the GitHub repository
+data/**/*.csv
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Local assistant/agent files
+.codex/
+.agents/
+.cursor/
+.vscode/

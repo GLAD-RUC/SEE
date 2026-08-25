@@ -1,0 +1,35 @@
+_target_: src.pl_modules.see_net.CSPNetVirtual
+hidden_dim: 512
+latent_dim: 0
+max_atoms: 100
+num_layers: 6
+act_fn: silu
+dis_emb: sin
+num_freqs: 128
+edge_style: knn
+max_neighbors: ${model.max_neighbors}
+atom_graph_mode: mic
+cutoff: ${model.radius}
+ln: true
+ip: true
+# conditional input parameters
+use_condition: ${oc.select:data.use_condition,false}
+cond_dim: ${oc.select:data.condition.dim,0}
+cond_emb_dim: ${oc.select:data.condition.emb_dim,64}
+cond_rbf_min: ${oc.select:data.condition.rbf_min,-3.0}
+cond_rbf_max: ${oc.select:data.condition.rbf_max,3.0}
+cond_rbf_clamp: ${oc.select:data.condition.rbf_clamp,true}
+# optional lattice predictor conditioning
+lattice_use_condition: ${oc.select:data.use_condition,false}
+lattice_cond_emb_dim: ${oc.select:data.condition.emb_dim,64}
+# virtual-node parameters
+target_spacing: 5.0
+attn_temperature: 1.0
+attn_dropout: 0.0
+proj_dropout: 0.0
+# vnode-vnode metric attention bias
+cart_attn_rbf_n: 64
+cart_attn_cutoff: ${model.radius}
+cart_attn_use_frac_bias: true
+# GemNet-inspired local Cartesian layer
+gemnet_angular_dim: 64
