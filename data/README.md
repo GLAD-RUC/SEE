@@ -1,9 +1,9 @@
 # Data Files
 
-Dataset CSV files are not included in this repository.
+The repository includes the exact CSV files used for the paper's main runs.
+The files are organized by dataset and split as listed below.
 
-Place the expected files under the corresponding dataset directories before
-training or evaluation, for example:
+Expected dataset layout:
 
 - `data/AINC_melt/train.csv`
 - `data/AINC_melt/val.csv`
@@ -11,6 +11,6 @@ training or evaluation, for example:
 - `data/AINC_quench/train.csv`
 - `data/AINC_quench/val.csv`
 - `data/AINC_quench/test.csv`
-- `data/SiOx/train.csv`
-- `data/SiOx/valid.csv`
-- `data/SiOx/test.csv`
+- `data/SiOx_E/train.csv`
+- `data/SiOx_E/valid.csv`
+- `data/SiOx_E/test.csv`

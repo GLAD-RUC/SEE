@@ -12,7 +12,7 @@ datasets:
 
 - `AINC_melt`
 - `AINC_quench`
-- `SiOx`, with optional conditioning on energy per atom
+- `SiOx_E`, conditioned on energy per atom
 
 ## Overview
 
@@ -34,16 +34,15 @@ SEE combines the following components:
   virtual nodes provides longer-range communication while atom-to-virtual-node
   connectivity remains sparse.
 
-SEE generates structures conditional on the supplied atom types and atom
-count. It does not currently generate chemical compositions or atom counts
-from scratch.
+The input atom types specify the composition, and the target atom count sets
+the generated system size.
 
 ## Repository layout
 
 ```text
 SEE/
 ├── conf/                  # Hydra configurations for data, models, and training
-├── data/                  # Dataset location; CSV files are not distributed here
+├── data/                  # Exact paper CSV splits (AINC_melt, AINC_quench, SiOx_E)
 ├── scripts/               # Training and evaluation entry points
 ├── src/
 │   ├── common/            # Geometry, preprocessing, and RDF utilities
@@ -76,13 +75,10 @@ export HYDRA_JOBS="$(pwd)/outputs"
 export WABDB_DIR="$(pwd)/wandb"
 ```
 
-`WABDB_DIR` follows the environment-variable name used by the current Hydra
-configuration.
-
 ## Data preparation
 
-Dataset files are not included in this repository. Place CSV files in the
-following locations:
+The repository includes the exact CSV files used for the paper's main runs in
+the following locations:
 
 ```text
 data/
@@ -94,7 +90,7 @@ data/
 │   ├── train.csv
 │   ├── val.csv
 │   └── test.csv
-└── SiOx/
+└── SiOx_E/
     ├── train.csv
     ├── valid.csv
     └── test.csv
@@ -108,7 +104,7 @@ corresponding data configuration:
 | --- | --- | --- |
 | `AINC_melt` | `dummy_prop` | Placeholder target used by the data pipeline |
 | `AINC_quench` | `dummy_prop` | Placeholder target used by the data pipeline |
-| `SiOx` | `energy_per_atom` | Scalar generation condition |
+| `SiOx_E` | `energy_per_atom` | Scalar generation condition |
 
 Preprocessed `*_ori.pt` caches are created automatically on the first run. If
 a source CSV is changed, remove its corresponding cache before rerunning so
@@ -206,10 +202,6 @@ statistics tailored to amorphous materials:
 2. Wasserstein distance between backbone coordination-number distributions
 3. Wasserstein distance between cation-anion nearest-neighbor distributions
 
-For size-OOD evaluation, these metrics compare local structural statistics of
-the enlarged generated systems with those of the original test structures;
-they do not require atom-by-atom correspondence with a large reference cell.
-
 ## Configuration
 
 The main configuration files are:
@@ -223,12 +215,9 @@ The main configuration files are:
 Hydra command-line overrides can be used to change any of these values without
 editing the YAML files.
 
-## Reproducibility notes
+The main paper configuration uses a 512-dimensional, 6-layer SEE-Net decoder,
+an atom message-passing cutoff of 8 Å, a local-OT matching radius of 6 Å, and
+5 Å virtual-node spacing. Generation uses 1,000 Euler integration steps. The
+atom cutoff and local-OT radius are separate settings.
 
-- Training is deterministic by default with random seed `42`.
-- Weights & Biases logging is enabled by default. Set
-  `logging.wandb.mode=offline` in a Hydra command if online logging is not
-  desired.
-- The default `AINC_quench` configuration does not use supercell curriculum
-  training; size-OOD generation can therefore be evaluated independently of
-  that augmentation.
+The checkpoints used for the paper experiments are available as a [Google Drive archive](https://drive.google.com/file/d/1WknfH1KZ2wf63hiyAjAyr5zJ8UMbUuea/view?usp=sharing).

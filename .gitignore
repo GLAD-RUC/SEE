@@ -23,9 +23,6 @@ checkpoints/
 *.pth
 *.log
 
-# Dataset CSV files are excluded from the GitHub repository
-data/**/*.csv
-
 # OS/editor files
 .DS_Store
 Thumbs.db

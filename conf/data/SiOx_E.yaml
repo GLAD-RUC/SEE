@@ -1,6 +1,6 @@
-dataset_name: SiOx
+dataset_name: SiOx_E
 dim_coords: 3
-root_path: ${oc.env:PROJECT_ROOT}/data/SiOx
+root_path: ${oc.env:PROJECT_ROOT}/data/SiOx_E
 prop: energy_per_atom
 num_targets: 1
 use_condition: true
@@ -11,10 +11,8 @@ condition:
   rbf_min: -3.0
   rbf_max: 3.0
   rbf_clamp: true
-# prop: rdf
-# num_targets: ?
 niggli: true
-primitive: False
+primitive: false
 graph_method: crystalnn
 lattice_scale_method: scale_length
 preprocess_workers: 30
@@ -23,17 +21,15 @@ max_atoms: 500
 otf_graph: false
 eval_model_name: SiOx
 tolerance: 0.1
-
 use_space_group: false
 use_pos_index: false
 use_rdf: false
-train_max_epochs: 200
+train_max_epochs: 500
 early_stopping_patience: 100000
 teacher_forcing_max_epoch: 500
 
 datamodule:
   _target_: src.pl_data.datamodule.CrystDataModule
-
   datasets:
     train:
       _target_: src.pl_data.dataset.CrystDataset
@@ -50,7 +46,6 @@ datamodule:
       use_rdf: ${data.use_rdf}
       lattice_scale_method: ${data.lattice_scale_method}
       preprocess_workers: ${data.preprocess_workers}
-
     val:
       - _target_: src.pl_data.dataset.CrystDataset
         name: Formation energy val
@@ -66,7 +61,6 @@ datamodule:
         use_rdf: ${data.use_rdf}
         lattice_scale_method: ${data.lattice_scale_method}
         preprocess_workers: ${data.preprocess_workers}
-
     test:
       - _target_: src.pl_data.dataset.CrystDataset
         name: Formation energy test
@@ -82,12 +76,10 @@ datamodule:
         use_rdf: ${data.use_rdf}
         lattice_scale_method: ${data.lattice_scale_method}
         preprocess_workers: ${data.preprocess_workers}
-
   num_workers:
     train: 40
     val: 40
     test: 40
-
   batch_size:
     train: 32
     val: 32
