@@ -221,3 +221,15 @@ an atom message-passing cutoff of 8 Å, a local-OT matching radius of 6 Å, and
 atom cutoff and local-OT radius are separate settings.
 
 The checkpoints used for the paper experiments are available as a [Google Drive archive](https://drive.google.com/file/d/1WknfH1KZ2wf63hiyAjAyr5zJ8UMbUuea/view?usp=sharing).
+
+## Citation
+
+If you find this repository helpful for your research, please consider citing these papers:
+```bibtex
+@article{li2026see,
+  title={{SEE}: Size-Extrapolative Efficient Geometric Model for Structure Prediction of Amorphous Materials},
+  author={Li, Anyi and Cen, Jiacheng and Lin, Ning and Wang, Xingyu and Yue, Junyi and Liang, Jianwen and Huang, Wenbing},
+  journal={arXiv preprint arXiv:2612.06801},
+  year={2026}
+}
+```
